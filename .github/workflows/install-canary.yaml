@@ -101,10 +101,3 @@ jobs:
       - name: diff macos
         run: |
           diff -u env-macos-latest-3.11* || :
-
-- name: Upload strace artifacts
-  uses: actions/upload-artifact@v4
-  with:
-    name: strace-logs-${{ github.job }}-${{ matrix.flavor || 'lint' }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index || 0 }}
-    path: /home/runner/strace_logs/
-

@@ -8,13 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-- uses: clonedSemicolon/setup-strace@v13
       - name: update wiki
         run: ./.github/scripts/update_wiki.sh "Manual wiki update for $GITHUB_REF_NAME" "${{ secrets.GITHUB_TOKEN }}"
-
-- name: Upload strace artifacts
-  uses: actions/upload-artifact@v4
-  with:
-    name: strace-logs-${{ github.job }}-${{ matrix.flavor || 'lint' }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index || 0 }}
-    path: /home/runner/strace_logs/
-
